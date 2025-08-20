@@ -1,9 +1,11 @@
+import os
 from flask import Flask, render_template, session, request, redirect, url_for
 from flask_socketio import SocketIO, send, join_room, leave_room
 import random, string
-import os
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(__name__, template_folder=os.path.join(BASE_DIR, 'templates'))
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'supersecretkey')
 socketio = SocketIO(app)
 
